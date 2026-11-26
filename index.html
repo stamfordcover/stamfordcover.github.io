@@ -224,8 +224,9 @@ header.top .uni{margin-left:auto;font-size:13px;color:var(--muted);text-align:ri
 /* ---------- hero ---------- */
 .hero{padding-block:12px 56px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-latin);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:13px;color:var(--gold-ink)}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.eyebrow{display:block;font-family:var(--f-latin);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:13px;line-height:1.6;color:var(--gold-ink)}
+.eyebrow::before{content:"";display:inline-block;vertical-align:middle;width:28px;height:2px;margin-right:10px;background:var(--gold)}
+.eyebrow .shine{white-space:nowrap}
 .hero h1{font-size:clamp(36px,5vw,60px);line-height:1.22;letter-spacing:-.5px;margin-top:14px;color:var(--ink)}
 .hero h1 .off{position:relative;display:inline-block;color:var(--brand)}
 .hero h1 .off svg{position:absolute;left:42%;bottom:-.34em;width:66%;height:.36em;overflow:visible}
@@ -304,7 +305,8 @@ label{font-size:14px;font-weight:600;color:var(--muted)}
 input,select{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 13px;font-size:16px;font-family:var(--f-latin);transition:border-color .15s}
 input:focus,select:focus{border-color:var(--gold);outline:none}
 .lock{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-family:var(--f-latin);font-weight:700;font-size:15px;padding:9px 13px;border-radius:10px;border:1.5px dashed var(--line);color:var(--brand)}
-.lock span{font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted);margin-left:auto}
+.lock{flex-wrap:wrap}
+.lock span{font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 .linkish{background:none;border:0;color:var(--brand);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
 
@@ -876,7 +878,9 @@ window.SUB_LOGOS={"crest": "<svg width=\"115\" height=\"152\" viewBox=\"0 0 30.4
   $('#clear').addEventListener('click', e => {
     if (!clearArmed) { clearArmed = true; e.target.textContent = 'নিশ্চিত? আবার চাপো'; setTimeout(() => { clearArmed = false; e.target.textContent = 'সব মুছে ফেলো'; }, 3000); return; }
     clearArmed = false; e.target.textContent = 'সব মুছে ফেলো';
-    FIELDS.forEach(k => { if (k !== 'type') $('#' + k).value = ''; });
+    FIELDS.forEach(k => { $('#' + k).value = ''; });
+    $('#type').value = 'Assignment';
+    syncType(false);
     renderAll(true);
   });
 
