@@ -1105,8 +1105,9 @@ window.SUB_LOGOS={"crest": "<svg width=\"115\" height=\"152\" viewBox=\"0 0 30.4
         throw e;
       }
     }
-    // a normal website: plain browser download
-    const url = URL.createObjectURL(blob);
+    // a normal website: plain browser download. Sent as a generic binary file so iPhone Safari
+    // shows its "Download?" prompt for PDF too, instead of opening the PDF in a viewer page.
+    const url = URL.createObjectURL(new Blob([blob], { type: 'application/octet-stream' }));
     const a = document.createElement('a'); a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
