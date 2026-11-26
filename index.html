@@ -1,5 +1,6 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Assignment Builder</title>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=color-scheme content="light only"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Assignment Builder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -188,19 +189,8 @@
   --glow:rgba(201,162,74,.26); --shine:#b47d0c; --streak:#ffe9a6;
   --blob1:rgba(38,34,98,.13); --blob2:rgba(201,162,74,.20); --blob3:rgba(60,95,196,.12); --icon-op:.10;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0d0e24; --surface:#16183b; --ink:#eef0ff; --muted:#a6a9cc; --line:#2b2e5c;
-  --brand:#cfcdff; --brand-bg:#c9a24a; --on-brand:#1d1500;
-  --gold:#d9b45e; --gold-ink:#e3c37a; --margin:#a8545b; --rule:#23264e;
-  --shadow:0 18px 40px -18px rgba(0,0,0,.7); --glow:rgba(201,162,74,.16); --shine:#e8bf5c; --streak:#fffaf0;
-  --blob1:rgba(120,110,255,.16); --blob2:rgba(201,162,74,.12); --blob3:rgba(60,95,196,.16); --icon-op:.13; color-scheme:dark}}
-:root[data-theme="dark"]{ --glow:rgba(201,162,74,.16); --shine:#e8bf5c; --streak:#fffaf0;
-  --blob1:rgba(120,110,255,.16); --blob2:rgba(201,162,74,.12); --blob3:rgba(60,95,196,.16); --icon-op:.13;
-  --bg:#0d0e24; --surface:#16183b; --ink:#eef0ff; --muted:#a6a9cc; --line:#2b2e5c;
-  --brand:#cfcdff; --brand-bg:#c9a24a; --on-brand:#1d1500;
-  --gold:#d9b45e; --gold-ink:#e3c37a; --margin:#a8545b; --rule:#23264e;
-  --shadow:0 18px 40px -18px rgba(0,0,0,.7); --glow:rgba(201,162,74,.16); --shine:#e8bf5c; --streak:#fffaf0;
-  --blob1:rgba(120,110,255,.16); --blob2:rgba(201,162,74,.12); --blob3:rgba(60,95,196,.16); --icon-op:.13; color-scheme:dark}
+/* Always light: the site ignores the phone/computer dark setting on purpose. */
+:root,:root[data-theme="dark"]{color-scheme:light}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -217,8 +207,6 @@ header.top .wrap{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-latin);font-weight:700;font-size:19px;color:var(--brand);letter-spacing:.2px}
 .brand img{height:38px;width:auto}
 .brand .c-dark{display:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .c-dark{display:block}:root:not([data-theme="light"]) .brand .c-light{display:none}}
-:root[data-theme="dark"] .brand .c-dark{display:block}:root[data-theme="dark"] .brand .c-light{display:none}
 header.top .uni{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;line-height:1.3}
 
 /* ---------- hero ---------- */
